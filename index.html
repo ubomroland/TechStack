@@ -229,13 +229,13 @@ footer{background:#000;text-align:center;padding:16px;font-size:.65rem;color:#33
 </head>
 <body>
 
-<a href="https://payhip.com/EEM26?af=af69dfec5760616" class="float-btn buy-trigger" target="_blank">⬇️ Download Now — ₦39,820</a>
+<a href="https://payhip.com/b/xeqSM/af69dfec5760616" class="float-btn buy-trigger">⬇️ Download Now — ₦39,820</a>
 
 <div class="ticker"><div class="ticker-inner">⚡ 219 VIEWS &nbsp;•&nbsp; 42 ORDERS &nbsp;•&nbsp; ₦51M+ IN STUDENT SALES &nbsp;•&nbsp; 4 PERSONAL COACHES &nbsp;•&nbsp; INSTANT ACCESS AFTER PAYMENT &nbsp;•&nbsp; SECURE CHECKOUT VIA PAYSTACK &nbsp;&nbsp;&nbsp;&nbsp; ⚡ 219 VIEWS &nbsp;•&nbsp; 42 ORDERS &nbsp;•&nbsp; ₦51M+ IN STUDENT SALES &nbsp;•&nbsp; 4 PERSONAL COACHES &nbsp;•&nbsp; INSTANT ACCESS AFTER PAYMENT &nbsp;•&nbsp; SECURE CHECKOUT VIA PAYSTACK &nbsp;&nbsp;&nbsp;&nbsp;</div></div>
 
 <nav>
   <div class="nav-logo">EEM26</div>
-  <a href="https://payhip.com/EEM26?af=af69dfec5760616" class="nav-btn buy-trigger" target="_blank">⬇️ Download Now</a>
+  <a href="https://payhip.com/b/xeqSM/af69dfec5760616" class="nav-btn buy-trigger">⬇️ Download Now</a>
 </nav>
 
 <!-- TOP TIMER -->
@@ -279,7 +279,7 @@ footer{background:#000;text-align:center;padding:16px;font-size:.65rem;color:#33
       <span class="new-price">₦39,820</span>
       <span class="save-badge">43% OFF</span>
     </div>
-    <a href="https://payhip.com/EEM26?af=af69dfec5760616" class="dl-btn buy-trigger" target="_blank">⬇️ Download The Tech Stack Now</a>
+    <a href="https://payhip.com/b/xeqSM/af69dfec5760616" class="dl-btn buy-trigger">⬇️ Download The Tech Stack Now</a>
     <div class="btn-note">🔒 Secure Checkout · Paystack & Flutterwave · Instant Access</div>
   </div>
 </section>
@@ -377,7 +377,7 @@ footer{background:#000;text-align:center;padding:16px;font-size:.65rem;color:#33
     </div>
 
     <div style="text-align:center;margin-top:36px" class="reveal">
-      <a href="https://payhip.com/EEM26?af=af69dfec5760616" class="dl-btn buy-trigger" target="_blank">⬇️ I Want This — Download Now</a>
+      <a href="https://payhip.com/b/xeqSM/af69dfec5760616" class="dl-btn buy-trigger">⬇️ I Want This — Download Now</a>
       <p class="btn-note" style="margin-top:10px">₦39,820 · Instant Access · 4 Coaches Ready</p>
     </div>
   </div>
@@ -530,7 +530,7 @@ footer{background:#000;text-align:center;padding:16px;font-size:.65rem;color:#33
       <span class="new-price">₦39,820</span>
       <span class="save-badge">TODAY ONLY</span>
     </div>
-    <a href="https://payhip.com/EEM26?af=af69dfec5760616" class="dl-btn buy-trigger" target="_blank">⬇️ Download The Tech Stack Now</a>
+    <a href="https://payhip.com/b/xeqSM/af69dfec5760616" class="dl-btn buy-trigger">⬇️ Download The Tech Stack Now</a>
     <div class="btn-note">🔒 Secure Payment via Paystack & Flutterwave &nbsp;·&nbsp; ✅ Instant Access &nbsp;·&nbsp; 📞 4 Coaches Ready</div>
   </div>
 </section>
@@ -646,11 +646,23 @@ const tick = setInterval(() => {
 }, 1000);
 
 // ── AFFILIATE TRACKING ──
-const AFFILIATE_URL = "https://payhip.com/EEM26?af=af69dfec5760616";
+const BASE_URL = "https://payhip.com/b/xeqSM/af69dfec5760616";
+function getParam(n){ return new URLSearchParams(window.location.search).get(n); }
 function setLinks(){
+  const url = BASE_URL;
   ['hero-dl','final-dl','float-dl','nav-dl','proof-dl'].forEach(id => {
     const el = document.getElementById(id);
-    if(el) el.href = AFFILIATE_URL;
+    if(el) el.href = url;
+  });
+  // Also update all buy-trigger elements
+  document.querySelectorAll('.buy-trigger').forEach(el => {
+    el.href = url;
+    el.removeEventListener('click', el._payhipHandler);
+    el._payhipHandler = function(e) {
+      e.preventDefault();
+      window.open(url, '_blank');
+    };
+    el.addEventListener('click', el._payhipHandler);
   });
 }
 setLinks();
@@ -667,7 +679,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 document.querySelectorAll('.buy-trigger').forEach(el => {
   el.addEventListener('click', function(e) {
     e.preventDefault();
-    window.open('https://payhip.com/EEM26?af=af69dfec5760616', '_blank');
+    window.open('https://payhip.com/b/xeqSM/af69dfec5760616', '_blank');
   });
 });
 </script>
